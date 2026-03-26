@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flask CRUD</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Flask CRUD</h1>
+    <form action="/add" method="POST">
+        Name:
+        <input type="text" name="name">
+
+        Description :
+        <input type="text" name="desk">
+
+        <button type="submit">Add Item</button>
+    </form>
+
+    {% for item in items %}
+        <div class="card">
+            <h2>{{ item[1] }}</h2>
+            <p>{{ item[2] }}</p>
+        </div>
+    {% endfor %}
+</body>
+</html>
